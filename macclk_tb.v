@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module mac_tb;
+module macclk_tb;
 
 reg clk, rst;
 reg [7:0] A, B;
@@ -37,11 +37,13 @@ initial begin
     A = 10; B = 10; C = 5;
     #10;
 
-    #20 $finish;
+    #100 $finish;
 end
 
 initial begin
     $monitor("Time=%0t | A=%d B=%d C=%d | Y=%d", $time, A, B, C, Y);
+    $dumpfile("macclk.vcd");
+    $dumpvars(0, macclk_tb);
 end
 
 endmodule
